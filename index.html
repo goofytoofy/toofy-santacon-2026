@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#173b29">
+  <title>Toofy SantaCon</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Roboto+Slab:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="snow-layer" aria-hidden="true"></div>
+  <main class="page">
+    <header class="site-header">
+      <div class="header-ornament" aria-hidden="true">✦ ❄ ✦</div>
+      <h1>Toofy SantaCon</h1>
+      <div class="header-ornament" aria-hidden="true">✦ ❄ ✦</div>
+    </header>
+
+    <section class="scene" aria-label="Santa's naughty and nice list">
+      <div class="list-overlay">
+        <div id="leaderboard" class="leaderboard" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="join-panel panel">
+      <form id="join-form" class="join-form">
+        <label for="name-input" id="join-label">Add your name to Santa's list</label>
+        <div class="join-controls">
+          <input id="name-input" name="name" type="text" maxlength="15"
+                 autocomplete="nickname" placeholder="Enter your name..." required>
+          <button class="add-button" type="submit">Add me</button>
+        </div>
+        <p id="join-message" class="message" role="status"></p>
+      </form>
+      <div id="member-panel" class="member-panel" hidden>
+        <p>You're on Santa's list as <strong id="my-name"></strong>.</p>
+        <button id="remove-button" class="remove-button" type="button">Remove my name</button>
+      </div>
+    </section>
+
+    <section id="actions-section" class="actions-section" hidden>
+      <h2>Santa's Scorebook</h2>
+      <div id="actions-grid" class="actions-grid"></div>
+      <p id="action-message" class="message" role="status"></p>
+    </section>
+
+    <footer class="footer">North Pole • Santa is keeping score</footer>
+  </main>
+</body>
+</html>
